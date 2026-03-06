@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roshni • My Eternal Love Story 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+       
+        :root {
+            --rose: #f8c1d3;
+            --rose-gold: #e8b4bc;
+            --soft-pink: #ffe4f0;
+            --warm-white: #fffaf5;
+            --night: #0f0a1f;
+        }
+       
+        * { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+       
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--night);
+            color: var(--warm-white);
+            overflow-x: hidden;
+        }
+       
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .heading { font-family: 'Playfair Display', serif; }
+       
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(15,10,31,0.85) 0%, rgba(15,10,31,0.95) 100%),
+                        url('https://picsum.photos/id/1015/1920/1080') center/cover fixed;
+            box-shadow: inset 0 0 200px rgba(0,0,0,0.7);
+        }
+       
+        .glow-rose {
+            text-shadow: 0 0 40px var(--rose), 0 0 80px var(--rose-gold), 0 0 120px rgba(248,193,211,0.6);
+        }
+       
+        .glow-gold {
+            text-shadow: 0 0 30px var(--rose-gold), 0 0 60px var(--rose);
+        }
+       
+        .glass {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(248,193,211,0.15);
+        }
+       
+        .moon {
+            position: absolute;
+            top: 15%;
+            right: 15%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 40% 40%, #fffbeb 20%, #fcd34d 60%, #f59e0b);
+            border-radius: 50%;
+            box-shadow: 0 0 80px #fcd34d,
+                        0 0 160px rgba(245,158,11,0.6),
+                        inset 40px 40px 60px rgba(255,255,255,0.4);
+            animation: moonGlow 12s ease-in-out infinite alternate;
+        }
+       
+        @keyframes moonGlow {
+            from { box-shadow: 0 0 80px #fcd34d, 0 0 160px rgba(245,158,11,0.6); }
+            to { box-shadow: 0 0 120px #fcd34d, 0 0 240px rgba(245,158,11,0.8); }
+        }
+       
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.12);
+            border-radius: 9999px;
+            filter: blur(8px);
+            animation: cloudMove linear infinite;
+        }
+       
+        @keyframes cloudMove {
+            from { transform: translateX(-200%); }
+            to { transform: translateX(300%); }
+        }
+       
+        .petal {
+            position: absolute;
+            font-size: 28px;
+            pointer-events: none;
+            animation: petalFall linear forwards;
+            z-index: 10;
+        }
+       
+        @keyframes petalFall {
+            to {
+                transform: translateY(120vh) rotate(1080deg) translateX(80px);
+                opacity: 0;
+            }
+        }
+       
+        .firefly {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fef08c;
+            border-radius: 50%;
+            box-shadow: 0 0 18px #fef08c, 0 0 36px #f8c1d3;
+            animation: fireflyMove 15s linear infinite;
+        }
+       
+        @keyframes fireflyMove {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+       
+        .type-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: var(--rose-gold);
+            vertical-align: middle;
+            animation: blink 0.8s step-end infinite;
+        }
+       
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+       
+        .swiper-slide img {
+            transition: transform 8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+       
+        .swiper-slide:hover img {
+            transform: scale(1.08);
+        }
+       
+        .section {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+       
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- CINEMATIC INTRO -->
+    <div id="intro" class="hero-bg fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden">
+        <canvas id="introCanvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
+        <div class="moon"></div>
+        
+        <div class="cloud w-96 h-20 top-[18%] left-[-20%] opacity-30" style="animation-duration: 140s; animation-delay: 0s;"></div>
+        <div class="cloud w-[420px] h-24 top-[32%] left-[-30%] opacity-20" style="animation-duration: 180s; animation-delay: -40s;"></div>
+        <div class="cloud w-80 h-16 top-[12%] left-[-15%] opacity-25" style="animation-duration: 160s; animation-delay: -90s;"></div>
+
+        <div class="relative z-20 text-center px-6 max-w-2xl">
+            <div class="mb-8 inline-flex items-center gap-3 bg-white/10 backdrop-blur-3xl px-8 py-4 rounded-3xl border border-white/20">
+                <span class="text-4xl">🌙</span>
+                <span class="uppercase tracking-[6px] text-sm font-light">7 March 2005 • Forever</span>
+            </div>
+           
+            <h1 id="roshniTitle" class="cursive text-[6.5rem] md:text-[9rem] leading-none font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#ffe4f0] to-[#e8b4bc] glow-rose mb-6">
+                Roshni
+            </h1>
+           
+            <p class="text-4xl md:text-5xl font-light text-[#ffe4f0] glow-gold tracking-wide">
+                Happy Birthday My Love ❤️
+            </p>
+
+            <button onclick="enterHeart()" class="mt-16 group relative px-16 py-8 text-2xl font-medium bg-gradient-to-r from-[#e8b4bc] to-[#f8c1d3] text-[#0f0a1f] rounded-3xl shadow-2xl shadow-[#f8c1d3]/60 hover:scale-110 active:scale-95 overflow-hidden">
+                <span class="relative z-10 flex items-center gap-4">Enter My Heart <span class="text-4xl">💖</span></span>
+                <div class="absolute inset-0 bg-white scale-x-0 group-hover:scale-x-100 origin-left"></div>
+            </button>
+        </div>
+       
+        <div id="introPetals" class="absolute inset-0 pointer-events-none z-30"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="mainContent" class="hidden min-h-screen relative">
+       
+        <!-- FLOATING MUSIC PLAYER -->
+        <div class="fixed top-6 right-6 z-50">
+            <div onclick="toggleMusicPanel()" id="musicFloat"
+                 class="glass w-14 h-14 rounded-2xl flex items-center justify-center text-3xl cursor-pointer hover:scale-110 shadow-xl">
+                🎵
+            </div>
+           
+            <div id="musicPanel" class="hidden absolute top-20 right-0 glass w-80 rounded-3xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="font-medium">Let Me Love You</p>
+                        <p class="text-xs text-[#e8b4bc]">DJ Snake ft. Justin Bieber</p>
+                    </div>
+                    <button onclick="toggleMusic()" id="playPauseBtn" class="text-4xl">▶️</button>
+                </div>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.32"
+                       class="w-full accent-[#e8b4bc] cursor-pointer">
+                <div class="text-[10px] text-center mt-3 tracking-widest opacity-60">SOFT VOLUME • AUTOPLAY AFTER ENTER</div>
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero-bg min-h-screen flex items-center justify-center relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0f0a1f]/60 to-[#0f0a1f]"></div>
+            <div class="relative z-10 text-center px-6">
+                <h1 class="cursive text-8xl md:text-[10rem] leading-none text-white glow-rose">My Roshni</h1>
+                <p class="mt-4 text-4xl text-[#ffe4f0]">turns 21 today ✨</p>
+               
+                <div onclick="document.getElementById('countdownSection').scrollIntoView({behavior:'smooth'})"
+                     class="mt-20 cursor-pointer inline-flex flex-col items-center">
+                    <span class="text-xs tracking-[4px] opacity-70">BEGIN THE JOURNEY</span>
+                    <div class="mt-3 w-px h-12 bg-gradient-to-b from-transparent via-[#e8b4bc] to-transparent"></div>
+                </div>
+            </div>
+           
+            <div id="floatingHearts" class="absolute inset-0 pointer-events-none"></div>
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section id="countdownSection" class="py-28 bg-[#0f0a1f]">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <span class="px-8 py-3 glass rounded-3xl text-sm tracking-widest">UNTIL YOUR 21ST BIRTHDAY</span>
+                </div>
+               
+                <div id="countdown" class="grid grid-cols-4 gap-6 text-center"></div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="py-24 bg-gradient-to-b from-[#0f0a1f] to-[#1a1433]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-sm tracking-widest px-6 py-2 bg-white/5 rounded-full">OUR BEAUTIFUL CHAPTERS</span>
+                    <h2 class="heading text-6xl mt-4 text-white">Moments With My Roshni ✨</h2>
+                </div>
+               
+                <div class="swiper gallerySwiper rounded-3xl overflow-hidden shadow-2xl shadow-black/80">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="roshni1.jpg" loading="lazy" class="w-full h-[580px] object-cover" alt="Roshni in red"></div>
+                        <div class="swiper-slide"><img src="roshni2.jpg" loading="lazy" class="w-full h-[580px] object-cover" alt="Roshni cozy"></div>
+                        <div class="swiper-slide"><img src="roshni3.jpg" loading="lazy" class="w-full h-[580px] object-cover" alt="Roshni close-up"></div>
+                        <div class="swiper-slide"><img src="roshni4.jpg" loading="lazy" class="w-full h-[580px] object-cover" alt="Roshni with flower"></div>
+                    </div>
+                    <div class="swiper-button-next !text-white"></div>
+                    <div class="swiper-button-prev !text-white"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOVE LETTER -->
+        <section class="py-32 bg-[#0f0a1f]">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+                <h2 class="heading text-5xl mb-12">A letter written with my soul</h2>
+                <div id="letterContainer" class="glass rounded-3xl p-14 md:p-20 text-left text-xl leading-relaxed min-h-[380px] border border-[#e8b4bc]/30"></div>
+            </div>
+        </section>
+
+        <!-- SURPRISE VIDEO -->
+        <section class="py-24 bg-gradient-to-b from-[#1a1433] to-[#0f0a1f]">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="text-center mb-10">
+                    <span class="px-8 py-3 text-sm tracking-widest glass rounded-3xl">SPECIAL SURPRISE FOR YOU 🎥</span>
+                </div>
+               
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-[#e8b4bc]/30 group">
+                    <video id="surpriseVideo" class="w-full aspect-video bg-black" poster="roshni4.jpg" controls>
+                        <source src="surprise.mp4" type="video/mp4">
+                    </video>
+                   
+                    <div onclick="playSurpriseVideo()" class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 cursor-pointer">
+                        <div id="playIcon" class="w-24 h-24 rounded-full bg-white/90 flex items-center justify-center text-6xl text-[#0f0a1f] shadow-2xl">▶</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPOSAL -->
+        <section class="py-32 bg-[#0f0a1f] text-center">
+            <button onclick="triggerProposal()" class="group px-20 py-10 text-3xl font-medium glass rounded-3xl border border-[#e8b4bc]/40 hover:border-[#e8b4bc]">
+                Click for a Surprise 💖
+            </button>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 text-center border-t border-white/10">
+            <p class="cursive text-4xl text-[#e8b4bc]">You are my whole universe</p>
+            <p class="mt-6 text-sm opacity-60">Ankit • 7 March 2026</p>
+        </footer>
+    </div>
+
+    <!-- PROPOSAL MODAL -->
+    <div id="proposalModal" class="hidden fixed inset-0 bg-black/90 z-[99999] flex items-center justify-center">
+        <div class="text-center max-w-lg px-6">
+            <div id="ringContainer" class="mx-auto w-40 h-40 text-8xl mb-12">💍</div>
+            <h3 class="cursive text-6xl text-white glow-rose">Will you always stay with me?</h3>
+            <p class="mt-6 text-2xl text-[#ffe4f0]">My beautiful Roshni ❤️</p>
+           
+            <button onclick="acceptProposal()" class="mt-16 px-16 py-6 bg-gradient-to-r from-[#e8b4bc] to-[#f8c1d3] text-[#0f0a1f] text-xl rounded-3xl font-medium">
+                Yes, forever 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- SECRET BUTTON -->
+    <div onclick="openSecret()" class="fixed bottom-8 left-8 z-50 w-14 h-14 glass rounded-2xl flex items-center justify-center text-3xl cursor-pointer hover:rotate-12 shadow-xl">
+        🔐
+    </div>
+
+    <!-- SECRET MODAL -->
+    <div id="secretModal" class="hidden fixed inset-0 bg-black/95 z-[99999] flex items-center justify-center">
+        <div class="glass max-w-sm w-full mx-4 rounded-3xl p-12 text-center">
+            <h3 class="text-2xl mb-8">Our secret code</h3>
+            <input id="secretCode" type="text" maxlength="4" placeholder="••••"
+                   class="w-full text-center text-5xl tracking-widest bg-transparent border-b-2 border-[#e8b4bc] focus:outline-none py-4">
+            <div class="mt-10 flex gap-4">
+                <button onclick="closeSecretModal()" class="flex-1 py-5 text-sm border border-white/30 rounded-2xl">Cancel</button>
+                <button onclick="checkSecret()" class="flex-1 py-5 text-sm bg-gradient-to-r from-[#e8b4bc] to-[#f8c1d3] text-[#0f0a1f] rounded-2xl">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS CELEBRATION -->
+    <div id="successScreen" class="hidden fixed inset-0 bg-black/95 z-[999999] flex items-center justify-center text-center">
+        <div>
+            <div class="text-8xl mb-8 animate-bounce">🌙</div>
+            <p class="cursive text-6xl text-[#e8b4bc]">You are the most precious part of my life</p>
+            <p class="mt-8 text-[#ffe4f0]">Thank you for being my Roshni forever 💖</p>
+            <button onclick="closeSuccess()" class="mt-16 px-12 py-5 border border-[#e8b4bc]/50 rounded-3xl text-sm tracking-widest">Close with love</button>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="bgAudio" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="voiceMessage" preload="auto">
+        <source src="voice-message.wav" type="audio/mp4">
+    </audio>
+
+    <script>
+        let audio = null;
+        let isMusicPlaying = false;
+
+        function initAudio() {
+            audio = document.getElementById('bgAudio');
+            audio.volume = 0.32;
+        }
+
+        function toggleMusic() {
+            if (!audio) initAudio();
+            if (isMusicPlaying) {
+                audio.pause();
+                document.getElementById('playPauseBtn').innerHTML = '▶️';
+            } else {
+                audio.play();
+                document.getElementById('playPauseBtn').innerHTML = '⏸️';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        function toggleMusicPanel() {
+            document.getElementById('musicPanel').classList.toggle('hidden');
+        }
+
+        function setupVolume() {
+            const slider = document.getElementById('volumeSlider');
+            slider.addEventListener('input', () => {
+                if (audio) audio.volume = parseFloat(slider.value);
+            });
+        }
+
+        function enterHeart() {
+            const intro = document.getElementById('intro');
+            intro.style.opacity = '0';
+           
+            setTimeout(() => {
+                intro.classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+               
+                initAudio();
+                setTimeout(() => {
+                    audio.play().catch(() => {});
+                    isMusicPlaying = true;
+                    document.getElementById('playPauseBtn').innerHTML = '⏸️';
+                }, 800);
+               
+                createFallingPetals();
+                createFloatingHearts();
+                startFireflies();
+                initCountdown();
+                initGallery();
+                typeLoveLetter();
+                revealOnScroll();
+            }, 1600);
+        }
+
+        function createFallingPetals() {
+            const container = document.createElement('div');
+            container.className = 'fixed inset-0 pointer-events-none z-50';
+            document.body.appendChild(container);
+           
+            setInterval(() => {
+                if (Math.random() > 0.6) return;
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = ['🌹','🌸','💗','🩷'][Math.floor(Math.random()*4)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 12 + 14) + 's';
+                petal.style.opacity = Math.random() * 0.6 + 0.5;
+                petal.style.fontSize = (Math.random() * 14 + 24) + 'px';
+                container.appendChild(petal);
+               
+                setTimeout(() => petal.remove(), 30000);
+            }, 220);
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.textContent = '💕';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = '22px';
+                heart.style.opacity = '0.7';
+                heart.style.animation = 'floatHeart 9s linear forwards';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 10000);
+            }, 380);
+        }
+
+        function startFireflies() {
+            const canvas = document.getElementById('introCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+           
+            let particles = [];
+           
+            class Firefly {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height * 0.7;
+                    this.size = Math.random() * 4 + 3;
+                    this.speed = Math.random() * 0.6 + 0.3;
+                    this.opacity = Math.random() * 0.6 + 0.4;
+                    this.twinkle = Math.random() * Math.PI;
+                }
+                update() {
+                    this.y -= this.speed;
+                    this.twinkle += 0.08;
+                    this.opacity = 0.5 + Math.sin(this.twinkle) * 0.5;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = '#fef08c';
+                    ctx.shadowBlur = 25;
+                    ctx.shadowColor = '#f8c1d3';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+           
+            for (let i = 0; i < 22; i++) {
+                particles.push(new Firefly());
+            }
+           
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+           
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        function initCountdown() {
+            const target = new Date('2026-03-07T00:00:00').getTime();
+           
+            function updateCountdown() {
+                const now = Date.now();
+                let diff = target - now;
+               
+                if (diff < 0) {
+                    document.getElementById('countdown').innerHTML = `
+                        <div class="col-span-4 text-5xl font-light text-[#e8b4bc]">HAPPY 21ST BIRTHDAY MY LOVE 🎉</div>
+                    `;
+                    return;
+                }
+               
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+               
+                document.getElementById('countdown').innerHTML = `
+                    <div class="glass rounded-3xl py-8 px-4">
+                        <div class="text-6xl font-light text-[#ffe4f0]">${days}</div>
+                        <div class="text-xs tracking-widest mt-1 text-[#e8b4bc]">DAYS</div>
+                    </div>
+                    <div class="glass rounded-3xl py-8 px-4">
+                        <div class="text-6xl font-light text-[#ffe4f0]">${hours}</div>
+                        <div class="text-xs tracking-widest mt-1 text-[#e8b4bc]">HOURS</div>
+                    </div>
+                    <div class="glass rounded-3xl py-8 px-4">
+                        <div class="text-6xl font-light text-[#ffe4f0]">${minutes}</div>
+                        <div class="text-xs tracking-widest mt-1 text-[#e8b4bc]">MINUTES</div>
+                    </div>
+                    <div class="glass rounded-3xl py-8 px-4">
+                        <div class="text-6xl font-light text-[#ffe4f0]">${seconds}</div>
+                        <div class="text-xs tracking-widest mt-1 text-[#e8b4bc]">SECONDS</div>
+                    </div>
+                `;
+            }
+           
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function initGallery() {
+            new Swiper('.gallerySwiper', {
+                loop: true,
+                autoplay: { delay: 4500, disableOnInteraction: false },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                effect: 'fade',
+                speed: 1600,
+                lazy: true
+            });
+        }
+
+        const loveText = `Roshni,\n\nWe met on 23 Aug at 4:31 — it was the best moment in my life.\n\nThe way we play games together,\nThe way we fight together,\nThe way we solve problems together,\n\nEvery second with you feels magical.\nYou are my happiness, my peace, my forever.\n\nLove you my life ❤️`;
+
+        function typeLoveLetter() {
+            const container = document.getElementById('letterContainer');
+            let i = 0;
+            container.innerHTML = '';
+           
+            function type() {
+                if (i < loveText.length) {
+                    const char = loveText[i];
+                    if (char === '\n') {
+                        container.innerHTML += '<br><br>';
+                    } else {
+                        container.innerHTML += char;
+                    }
+                    i++;
+                    setTimeout(type, 42);
+                } else {
+                    const cursor = document.createElement('span');
+                    cursor.className = 'type-cursor';
+                    container.appendChild(cursor);
+                }
+            }
+            setTimeout(type, 600);
+        }
+
+        function playSurpriseVideo() {
+            const video = document.getElementById('surpriseVideo');
+            const icon = document.getElementById('playIcon');
+            if (video.paused) {
+                video.play();
+                icon.style.opacity = '0';
+                if (audio) audio.volume = 0.1;
+            } else {
+                video.pause();
+                icon.style.opacity = '1';
+                if (audio) audio.volume = 0.32;
+            }
+        }
+
+        function triggerProposal() {
+            document.getElementById('proposalModal').classList.remove('hidden');
+            const ring = document.getElementById('ringContainer');
+            ring.style.animation = 'ringSpin 4s linear infinite';
+        }
+
+        function acceptProposal() {
+            document.getElementById('proposalModal').classList.add('hidden');
+           
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = ['💖','💗','💞','🩷'][Math.floor(Math.random()*4)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = Math.random() * 80 + 'vh';
+                    heart.style.fontSize = '30px';
+                    heart.style.zIndex = '999999';
+                    document.body.appendChild(heart);
+                   
+                    setTimeout(() => {
+                        heart.style.transition = 'all 3.5s cubic-bezier(0.25,0.1,0.25,1)';
+                        heart.style.transform = `translate(${Math.random()*600-300}px, -${Math.random()*900+400}px) scale(0.1)`;
+                        heart.style.opacity = '0';
+                    }, 30);
+                   
+                    setTimeout(() => heart.remove(), 4200);
+                }, i * 12);
+            }
+           
+            setTimeout(() => {
+                document.getElementById('successScreen').classList.remove('hidden');
+            }, 2200);
+        }
+
+        function openSecret() {
+            document.getElementById('secretModal').classList.remove('hidden');
+            document.getElementById('secretCode').focus();
+        }
+
+        function closeSecretModal() {
+            document.getElementById('secretModal').classList.add('hidden');
+        }
+
+        function checkSecret() {
+            const code = document.getElementById('secretCode').value.trim();
+            const voice = document.getElementById('voiceMessage');
+            const bg = document.getElementById('bgAudio');
+
+            if (code === '2308') {
+                closeSecretModal();
+
+                // Voice message logic
+                if (voice) {
+                    voice.currentTime = 0;
+                    voice.volume = 1.0;
+
+                    if (bg && !bg.paused) {
+                        bg.volume = 0.10;
+                    }
+
+                    voice.play().catch(e => console.log("Voice play failed:", e));
+                }
+
+                document.getElementById('successScreen').classList.remove('hidden');
+
+                // Extra stars
+                for (let i = 0; i < 60; i++) {
+                    setTimeout(() => {
+                        const star = document.createElement('div');
+                        star.textContent = '✨';
+                        star.style.position = 'fixed';
+                        star.style.left = Math.random() * 100 + 'vw';
+                        star.style.top = '-30px';
+                        star.style.fontSize = '18px';
+                        document.body.appendChild(star);
+                        setTimeout(() => {
+                            star.style.transition = 'transform 6s linear, opacity 6s';
+                            star.style.transform = `translateY(${window.innerHeight + 100}px) rotate(${Math.random()*800}deg)`;
+                            star.style.opacity = '0';
+                        }, 100);
+                        setTimeout(() => star.remove(), 7000);
+                    }, i * 25);
+                }
+
+                // Restore background volume after voice ends
+                if (voice) {
+                    voice.addEventListener('ended', () => {
+                        if (bg) bg.volume = 0.32;
+                    }, { once: true });
+                }
+
+            } else {
+                alert("💔 Wrong code… our first day together?");
+            }
+        }
+
+        function closeSuccess() {
+            document.getElementById('successScreen').classList.add('hidden');
+        }
+
+        function revealOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+           
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('section');
+                observer.observe(section);
+            });
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && !document.getElementById('mainContent').classList.contains('hidden')) {
+                openSecret();
+            }
+        });
+
+        function addCursorSparkle() {
+            document.addEventListener('mousemove', e => {
+                if (Math.random() > 0.75) {
+                    const sparkle = document.createElement('div');
+                    sparkle.textContent = '✨';
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.left = e.clientX + 'px';
+                    sparkle.style.top = e.clientY + 'px';
+                    sparkle.style.fontSize = '14px';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.zIndex = '999999';
+                    sparkle.style.opacity = '0.9';
+                    document.body.appendChild(sparkle);
+                   
+                    setTimeout(() => {
+                        sparkle.style.transition = 'all 0.8s ease-out';
+                        sparkle.style.transform = `translate(${Math.random()*60-30}px, ${Math.random()*60-50}px) scale(0.3)`;
+                        sparkle.style.opacity = '0';
+                    }, 20);
+                   
+                    setTimeout(() => sparkle.remove(), 1200);
+                }
+            });
+        }
+
+        window.onload = () => {
+            addCursorSparkle();
+            setupVolume();
+            console.log('%c❤️ Built with endless love for Roshni on her 21st birthday ❤️', 'color:#e8b4bc; font-size:17px; font-family:Dancing Script');
+        };
+    </script>
+</body>
+</html>
